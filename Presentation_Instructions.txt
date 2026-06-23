@@ -1,0 +1,45 @@
+# SMART THREAT CLASSIFIER - PRESENTATION demo
+# ===============================================
+
+## PREPARATION
+1. Power on your Raspberry Pi 5.
+2. Open your web browser (Chrome/Firefox).
+3. Open a Terminal window.
+
+## PHASE 1: STARTING THE CORE SYSTEM
+1. Open Terminal 1.
+2. to your project folder:
+   cd ~/ai_ids
+3. Start the Dashboard:
+   python3 app.py
+4. In your browser, go to: http://127.0.0.1:5000
+   (Status should be: BENIGN / SYSTEM_IDLE)
+
+## PHASE 2: REAL-TIME TRAFFIC CAPTURE (DEMO 1)
+1. Open Terminal 2.
+2. to your project folder:
+   cd ~/ai_ids
+3. Identify your network interface (e.g., enp0s3 or eth0) using: ip a
+4. Start the Live Capture with Root privileges:
+
+sudo snort -c /usr/local/etc/snort/snort.lua -R /home/a/ai_ids/local.rules  -i wlan0 --daq pcap --daq-mode passive -k none -l /home/a/ai_ids/logs/snort  -A alert_fast -U 
+
+5. On your Windows machine (The Attacker):
+   - Open PowerShell.
+   - Run the controlled attack command:
+     nmap -sS -p 1-1000 ip
+   - Risk Level: port scan.
+   - Stop the Windows command (Ctrl+C)
+
+## PHASE 3:MACHINE LEARNING EVALUATION (DEMO 2)
+1. Open Terminal 2.
+2.  to your project folder:
+   cd ~/ai_ids
+3. Run the evaluation script:
+   python3 safe_evaluate.py
+4. Observation:
+   - Watch the Dashboard update every 5 sample for every type of attack.
+   - You will see different attack types (PortScan, DDoS, Web Attack).
+   - The Risk Score and Confidence bar will move dynamically.
+
+
